@@ -1,0 +1,8 @@
+{
+  "name": "Remix الأداة — استوديو إنتاج الفيديو بالمسارات",
+  "description": "الخطوة 1 من تطبيق سطح المكتب المجاني لإنتاج الفيديو حسب الأسلوب والمسارات باللغة العربية (RTL) مع فحص الأدوات المحلية والتغليف لويندوز.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,38 @@
+/*
+ * ملف ألوان الواجهة الموحد — عدّل المتغيرات هنا فقط لتبديل لوحة الألوان بالكامل.
+ * مستوحى من المرجع البصري: خلفية فاتحة نظيفة مع أزرق ملكي كلون أساسي (بدون أي برتقالي).
+ */
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-media-thumb: #0f172a;
+  --border-hair: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-on-media: #f8fafc;
+
+  /* اللون الأساسي للواجهة: أزرق ملكي */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-text: #ffffff;
+
+  /* ألوان الحالات الدلالية فقط */
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-border: #86efac;
+
+  --warn: #854d0e;
+  --warn-bg: #fef9c3;
+  --warn-border: #fde047;
+
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-border: #fca5a5;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+}

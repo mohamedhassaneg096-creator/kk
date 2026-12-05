@@ -1,0 +1,57 @@
+{
+  "name": "the-tool",
+  "version": "1.0.0",
+  "description": "الأداة — تطبيق سطح مكتب مجاني لإنتاج الفيديو حسب المسار والأسلوب",
+  "main": "src/main/main.js",
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.js",
+    "start": "electron .",
+    "prebuild:win": "node scripts/generate-icons.js",
+    "build:win": "electron-builder --win --publish never"
+  },
+  "keywords": [
+    "video",
+    "electron",
+    "offline-first",
+    "arabic"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.thetool.videostudio",
+    "productName": "The Tool",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "data/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "The-Tool-${version}-Windows-Unpacked.${ext}",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "The-Tool-${version}-Portable.${ext}"
+    }
+  }
+}

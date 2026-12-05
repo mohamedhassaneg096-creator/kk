@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:;"
+    />
+    <title>الأداة — مسارات إنتاج الفيديو</title>
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- شاشة الرئيسية -->
+      <section id="view-home" class="view active" aria-label="الرئيسية">
+        <header class="topbar">
+          <div class="brand-zone">
+            <svg class="brand-cube" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span class="brand-title">مسارات</span>
+          </div>
+
+          <nav class="topbar-links">
+            <button type="button" class="link-btn" data-nav="tools">الأدوات</button>
+            <button type="button" class="link-btn" data-nav="settings">الإعدادات</button>
+            <span class="user-avatar" title="حساب محلي">م</span>
+          </nav>
+        </header>
+
+        <main class="container">
+          <div class="section-head">
+            <h1 class="page-title">مساراتي</h1>
+            <button type="button" id="btn-go-create" class="btn btn-primary btn-lg">+ مسار جديد</button>
+          </div>
+
+          <div id="tracks-grid" class="tracks-grid"></div>
+        </main>
+      </section>
+
+      <!-- شاشة المسار (معزولة لمسار واحد فقط) -->
+      <section id="view-track" class="view" aria-label="شاشة المسار">
+        <header class="topbar">
+          <div class="brand-zone">
+            <button type="button" id="btn-exit-track" class="btn btn-secondary btn-lg">
+              الخروج من المسار
+            </button>
+          </div>
+          <span id="track-view-name" class="brand-title">اسم المسار</span>
+          <div class="topbar-meta" id="track-view-meta"></div>
+        </header>
+
+        <main class="container">
+          <div id="track-hero" class="track-hero"></div>
+
+          <!-- الفيديوهات والغلاف التلقائي -->
+          <section class="panel-card" aria-label="فيديوهات المسار">
+            <div class="panel-head">
+              <div>
+                <h2 class="section-title">فيديوهات المسار والغلاف</h2>
+                <p class="page-desc">يُؤخذ غلاف المسار تلقائياً من أول فيديو مُنشأ، ويمكنك استبداله بصورة أو حذف الفيديو.</p>
+              </div>
+              <div class="row-actions">
+                <label class="btn btn-secondary btn-md upload-label">
+                  استبدال الغلاف بصورة
+                  <input id="input-replace-track-cover" type="file" accept="image/*" hidden />
+                </label>
+                <button type="button" id="btn-add-sample-video" class="btn btn-primary btn-md">
+                  + تسجيل فيديو في المسار
+                </button>
+              </div>
+            </div>
+            <div id="track-videos-list" class="videos-list"></div>
+          </section>
+
+          <!-- اللغة ومصادر الصوت -->
+          <section class="panel-card" aria-label="اللغة ومصادر الصوت">
+            <div class="panel-head">
+              <div>
+                <h2 class="section-title">إعدادات اللغة ومصدر الصوت للفيديو</h2>
+                <p class="page-desc">تظهر مصادر الصوت المتوافقة مع اللغة المختارة فقط، مع خيار معالجة مسبقة اختياري.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="track-lang-search" class="field-label">بحث أو كتابة أي لغة</label>
+                <input id="track-lang-search" type="text" class="input" placeholder="ابحث مثل: العربية، الإنجليزية، اليابانية، أو اكتب أي لغة..." />
+                <select id="track-lang-select" class="input"></select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">مصدر الصوت (المتوافق مع اللغة)</label>
+                <div id="voice-source-options" class="voice-options"></div>
+              </div>
+            </div>
+
+            <div id="voice-source-details" class="voice-details"></div>
+          </section>
+
+          <!-- ذاكرة الأخطاء الخاصة بالمسار -->
+          <section class="panel-card" aria-label="ذاكرة أخطاء المسار">
+            <div class="panel-head">
+              <div>
+                <h2 class="section-title">ذاكرة أخطاء المسار (errors.json)</h2>
+                <p class="page-desc">يقرأ الذكاء الاصطناعي ملخص هذه الأخطاء قبل أي خطوة حتى لا تتكرر.</p>
+              </div>
+              <button type="button" id="btn-open-report-error" class="btn btn-secondary btn-md">
+                الإبلاغ عن فشل فيديو
+              </button>
+            </div>
+            <div id="track-errors-list" class="errors-list"></div>
+          </section>
+
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">مراحل خط الإنتاج (11 مرحلة)</h2>
+              <p class="page-desc">عرض هيكلي لمراحل المسار؛ أزرار الاعتماد والتعديل ستُربط بالتوليد في الخطوات القادمة.</p>
+            </div>
+          </div>
+          <div id="pipeline-stages" class="stages-list"></div>
+        </main>
+      </section>
+
+      <!-- شاشة إنشاء مسار جديد (بدون حقل ألوان منفصل) -->
+      <section id="view-create" class="view" aria-label="إنشاء مسار جديد">
+        <header class="topbar">
+          <div class="brand-zone">
+            <button type="button" class="btn btn-secondary btn-lg" data-nav="home">إلغاء والعودة</button>
+          </div>
+          <span class="brand-title">إنشاء مسار جديد</span>
+          <button type="button" id="btn-copy-master-prompt" class="btn btn-ghost btn-lg">
+            نسخ البرومبت الرئيسي
+          </button>
+        </header>
+
+        <main class="container narrow">
+          <form id="create-track-form" class="form-stack">
+            <div class="panel-card form-stack">
+              <div class="field-group">
+                <label for="input-track-name" class="field-label">اسم المسار</label>
+                <input
+                  id="input-track-name"
+                  type="text"
+                  class="input"
+                  placeholder="مثال: وثائقيات التاريخ الصوتي"
+                  required
+                />
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="create-lang-search" class="field-label">لغة المسار (بحث أو كتابة حرة)</label>
+                  <input id="create-lang-search" type="text" class="input" placeholder="ابحث عن لغة أو اكتبها..." />
+                  <select id="input-track-language" class="input"></select>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-track-orientation" class="field-label">الاتجاه</label>
+                  <select id="input-track-orientation" class="input">
+                    <option value="أفقي (16:9)">أفقي (16:9)</option>
+                    <option value="عمودي (9:16)">عمودي (9:16)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-track-cover" class="field-label">صورة الغلاف (اختياري — يُؤخذ تلقائياً من أول فيديو)</label>
+                <div class="cover-upload-box">
+                  <input id="input-track-cover" type="file" accept="image/*" class="file-input" />
+                  <div id="cover-preview-wrap" class="cover-preview-empty">
+                    إذا تركته فارغاً سيُستخدم إطار أول فيديو في المسار كغلاف تلقائي.
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-track-style" class="field-label">وصف الأسلوب والألوان</label>
+                <textarea
+                  id="input-track-style"
+                  rows="6"
+                  class="input textarea"
+                  placeholder="صف الإيقاع، زاوية التصوير، نوع الإضاءة، نبرة الصوت، واذكر الألوان وأكوادها هنا مباشرة داخل وصف الأسلوب..."
+                ></textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">الأدوات المطلوبة لهذا المسار</label>
+                <div id="create-tools-checklist" class="tools-checklist"></div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-track-topic" class="field-label">اتجاه الموضوع</label>
+                <textarea
+                  id="input-track-topic"
+                  rows="3"
+                  class="input textarea"
+                  placeholder="مثال: قصص علمية مبسطة، أو شروحات تقنية عملية..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-xl">حفظ المسار وفتحه</button>
+              <button type="button" class="btn btn-secondary btn-lg" data-nav="home">إلغاء</button>
+            </div>
+          </form>
+        </main>
+      </section>
+
+      <!-- شاشة الأدوات وفحص الجهاز -->
+      <section id="view-tools" class="view" aria-label="الأدوات وفحص الجهاز">
+        <header class="topbar">
+          <div class="brand-zone">
+            <button type="button" class="btn btn-secondary btn-lg" data-nav="home">العودة للرئيسية</button>
+          </div>
+          <span class="brand-title">الأدوات وفحص الجهاز</span>
+          <div class="row-actions">
+            <button type="button" id="btn-open-add-tool" class="btn btn-secondary btn-lg">+ إضافة أداة</button>
+            <button type="button" id="btn-rescan-tools" class="btn btn-primary btn-lg">إعادة الفحص</button>
+          </div>
+        </header>
+
+        <main class="container">
+          <div class="panel-card tools-filters">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="filter-tools-track" class="field-label">تصفية حسب المسار</label>
+                <select id="filter-tools-track" class="input"></select>
+              </div>
+              <div class="field-group">
+                <label for="filter-tools-category" class="field-label">تصفية حسب الفئة</label>
+                <select id="filter-tools-category" class="input">
+                  <option value="all">جميع الفئات</option>
+                  <option value="engine">محركات (engine)</option>
+                  <option value="skill-pack">حزم مهارات (skill-pack)</option>
+                  <option value="audio">صوت وتفريغ (audio)</option>
+                  <option value="editing-helper">مساعدات مونتاج (editing-helper)</option>
+                  <option value="content-intelligence">ذكاء المحتوى (content-intelligence)</option>
+                  <option value="pipeline">خطوط إنتاج (pipeline)</option>
+                  <option value="paid-optional">مدفوع اختياري (paid-optional)</option>
+                </select>
+              </div>
+            </div>
+            <div class="tools-filter-foot">
+              <input id="filter-tools-search" type="text" class="input" placeholder="ابحث باسم الأداة أو الوصف..." />
+              <div id="tools-summary" class="tools-summary"></div>
+            </div>
+          </div>
+
+          <div id="tools-list" class="tools-list"></div>
+
+          <section class="panel-card log-panel" aria-label="سجل التثبيت المباشر">
+            <div class="log-panel-head">
+              <h3>سجل التثبيت المباشر</h3>
+              <div class="row-actions">
+                <button type="button" id="btn-cancel-install" class="btn btn-danger btn-md" hidden>إلغاء التنزيل</button>
+                <button type="button" id="btn-clear-log" class="btn btn-ghost">مسح السجل</button>
+              </div>
+            </div>
+            <div id="install-progress-wrap" class="progress-wrap" hidden>
+              <div class="progress-bar-indeterminate"></div>
+              <span id="install-progress-text">جارٍ التنزيل والتثبيت...</span>
+            </div>
+            <pre id="install-log-output" class="log-output" dir="ltr">جاهز لفحص أو تنزيل الأدوات الناقصة...</pre>
+          </section>
+        </main>
+      </section>
+
+      <!-- شاشة الإعدادات والتحديثات -->
+      <section id="view-settings" class="view" aria-label="الإعدادات والتحديثات">
+        <header class="topbar">
+          <div class="brand-zone">
+            <button type="button" class="btn btn-secondary btn-lg" data-nav="home">العودة للرئيسية</button>
+          </div>
+          <span class="brand-title">الإعدادات والتحديثات</span>
+          <button type="button" id="btn-save-settings" class="btn btn-primary btn-lg">حفظ الإعدادات</button>
+        </header>
+
+        <main class="container narrow">
+          <form id="settings-form" class="form-stack">
+            <div class="panel-card form-stack">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">مزودو الذكاء الاصطناعي المشتركون</h2>
+                  <p class="page-desc">تُخزن المفاتيح محلياً بتشفير Electron safeStorage وتُستخدم عبر جميع المسارات.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn btn-secondary btn-md" data-add-preset="gemini">+ Gemini</button>
+                  <button type="button" class="btn btn-secondary btn-md" data-add-preset="nvidia">+ NVIDIA</button>
+                  <button type="button" class="btn btn-secondary btn-md" data-add-preset="custom">+ مخصص</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="set-active-provider" class="field-label">المزود النشط</label>
+                  <select id="set-active-provider" class="input"></select>
+                </div>
+                <div class="field-group">
+                  <label for="set-fallback-provider" class="field-label">المزود الاحتياطي عند الضغط أو الخطأ (اختياري)</label>
+                  <select id="set-fallback-provider" class="input"></select>
+                </div>
+              </div>
+
+              <div id="providers-list" class="providers-list"></div>
+            </div>
+
+            <div class="panel-card form-stack">
+              <h2 class="section-title">إعدادات الصوت السحابي (TTS عبر API)</h2>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="set-tts-provider" class="field-label">مزود صوت API</label>
+                  <select id="set-tts-provider" class="input">
+                    <option value="gemini">Google AI Studio (Gemini TTS)</option>
+                    <option value="custom">مزود صوت OpenAI-compatible</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="set-tts-model" class="field-label">نموذج الصوت (TTS Model)</label>
+                  <input id="set-tts-model" type="text" class="input mono" dir="ltr" placeholder="gemini-2.5-flash-preview-tts" />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card form-stack">
+              <h2 class="section-title">التفضيلات والموارد</h2>
+              <div class="field-group">
+                <label for="set-default-lang" class="field-label">اللغة الافتراضية للمسارات الجديدة</label>
+                <select id="set-default-lang" class="input"></select>
+              </div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="field-label">وضع التشغيل في الخلفية (واجهة أولية)</div>
+                  <div class="page-desc">تجهيز الإبقاء على المعالجة في الخلفية في الخطوات القادمة.</div>
+                </div>
+                <input id="set-background-mode" type="checkbox" class="switch-input" />
+              </label>
+
+              <div class="sliders-stack">
+                <div class="slider-item">
+                  <div class="slider-head">
+                    <span>حد استخدام الذاكرة (RAM)</span>
+                    <span id="val-ram" class="mono">65%</span>
+                  </div>
+                  <input id="set-ram" type="range" min="20" max="95" value="65" class="range-input" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-head">
+                    <span>حد استخدام المعالج (CPU)</span>
+                    <span id="val-cpu" class="mono">75%</span>
+                  </div>
+                  <input id="set-cpu" type="range" min="20" max="100" value="75" class="range-input" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-head">
+                    <span>حد استخدام كرت الشاشة (GPU)</span>
+                    <span id="val-gpu" class="mono">80%</span>
+                  </div>
+                  <input id="set-gpu" type="range" min="20" max="100" value="80" class="range-input" />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card form-stack">
+              <h2 class="section-title">التحديثات وملفات البيانات</h2>
+              <div class="info-grid">
+                <div class="info-line">
+                  <span>الإصدار الحالي</span>
+                  <span id="app-version" class="mono">v1.0.0</span>
+                </div>
+                <div class="info-line">
+                  <span>تشفير المفاتيح (safeStorage)</span>
+                  <span id="app-safestorage" class="mono">...</span>
+                </div>
+                <div class="info-line">
+                  <span>مجلد البيانات (JSON)</span>
+                  <span id="app-data-dir" class="mono" dir="ltr">...</span>
+                </div>
+              </div>
+              <button type="button" id="btn-check-updates" class="btn btn-secondary btn-lg">
+                التحقق من التحديثات (واجهة أولية)
+              </button>
+            </div>
+          </form>
+        </main>
+      </section>
+    </div>
+
+    <!-- نافذة تأكيد التنزيل قبل تنزيل أي ملف -->
+    <div id="modal-confirm-download" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="تأكيد تنزيل الأداة">
+        <h2 class="modal-title">تأكيد تنزيل الأداة</h2>
+        <div id="confirm-download-body" class="confirm-details"></div>
+        <div class="modal-actions">
+          <button type="button" id="btn-confirm-start-download" class="btn btn-primary btn-lg">بدء التنزيل</button>
+          <button type="button" id="btn-confirm-cancel-download" class="btn btn-secondary btn-lg">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة إضافة أداة جديدة إلى tools.json -->
+    <div id="modal-add-tool" class="modal-backdrop" hidden>
+      <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-label="إضافة أداة جديدة">
+        <h2 class="modal-title">إضافة أداة إلى السجل (tools.json)</h2>
+        <form id="add-tool-form" class="form-stack">
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">المعرّف (id)</label>
+              <input id="add-tool-id" type="text" class="input mono" dir="ltr" required placeholder="my-tool" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">الاسم (name)</label>
+              <input id="add-tool-name" type="text" class="input" required placeholder="اسم الأداة" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">الفئة (category)</label>
+              <select id="add-tool-category" class="input">
+                <option value="engine">engine</option>
+                <option value="skill-pack">skill-pack</option>
+                <option value="audio">audio</option>
+                <option value="editing-helper">editing-helper</option>
+                <option value="content-intelligence">content-intelligence</option>
+                <option value="pipeline">pipeline</option>
+                <option value="paid-optional">paid-optional</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">مصدر الحجم (size_source)</label>
+              <select id="add-tool-size-source" class="input">
+                <option value="github">github</option>
+                <option value="npm">npm</option>
+                <option value="http">http</option>
+                <option value="estimate">estimate</option>
+                <option value="unknown">unknown</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">أمر الفحص (detect)</label>
+              <input id="add-tool-detect" type="text" class="input mono" dir="ltr" required placeholder="tool --version أو skill:my-tool" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">أمر التثبيت (install — اتركه فارغاً إن لم يتوفر)</label>
+              <input id="add-tool-install" type="text" class="input mono" dir="ltr" placeholder="npm install -g ... أو git clone ..." />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">المتطلبات (needs مفصولة بفاصلة)</label>
+              <input id="add-tool-needs" type="text" class="input mono" dir="ltr" placeholder="node, ffmpeg" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">رابط المستودع (repo_url)</label>
+              <input id="add-tool-repo" type="url" class="input mono" dir="ltr" placeholder="https://github.com/..." />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">التكلفة (cost)</label>
+              <input id="add-tool-cost" type="text" class="input" value="مجاني 100%" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">الرخصة (license)</label>
+              <input id="add-tool-license" type="text" class="input" value="MIT" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">الوصف (description)</label>
+            <textarea id="add-tool-desc" rows="2" class="input textarea"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-lg">إضافة للسجل</button>
+            <button type="button" id="btn-close-add-tool" class="btn btn-secondary btn-lg">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- نافذة الإبلاغ عن فشل فيديو في المسار -->
+    <div id="modal-report-error" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="الإبلاغ عن فشل فيديو">
+        <h2 class="modal-title">تسجيل فشل في ذاكرة المسار</h2>
+        <form id="report-error-form" class="form-stack">
+          <div class="field-group">
+            <label class="field-label">ما الذي تم تجربته؟</label>
+            <input id="err-what-tried" type="text" class="input" required placeholder="مثال: تصيير فيديو بـ Hyperframes مع خط عربي" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">سبب الفشل</label>
+            <textarea id="err-cause" rows="3" class="input textarea" required placeholder="مثال: تقطع الحروف العربية أو عدم تزامن الصوت"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">الحل الناجح (اختياري)</label>
+            <input id="err-fix" type="text" class="input" placeholder="مثال: ضبط dir=rtl وتحميل الخط محلياً" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-lg">حفظ في errors.json</button>
+            <button type="button" id="btn-close-report-error" class="btn btn-secondary btn-lg">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- فقاعة المحادثة العائمة -->
+    <button
+      type="button"
+      id="chat-bubble"
+      class="chat-bubble"
+      aria-label="فتح محادثة المساعد"
+      title="اسحب للتحريك أو انقر للمحادثة"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+
+    <aside id="chat-panel" class="chat-panel" aria-label="المساعد الذكي المشترك" hidden>
+      <div class="chat-panel-head">
+        <div>
+          <div class="chat-title">المساعد المشترك</div>
+          <div id="chat-tools-hint" class="chat-subtitle">قاعدة الجودة أولاً مفعّلة</div>
+        </div>
+        <button type="button" id="btn-close-chat" class="btn btn-ghost">إغلاق</button>
+      </div>
+
+      <label class="chat-perm-toggle">
+        <input id="toggle-ai-modify" type="checkbox" class="switch-input" />
+        <span>السماح للذكاء الاصطناعي بتعديل الأداة والملفات على جهازي</span>
+      </label>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg assistant">
+          مرحباً! أنا المساعد المشترك. أعمل وفق قاعدة الجودة أولاً، وأقرأ حالة tools.json وذاكرة الأخطاء ومهارات SKILL.md المحلية.
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <input id="chat-input" type="text" class="input" placeholder="اكتب رسالتك هنا..." autocomplete="off" />
+        <button type="submit" id="btn-send-chat" class="btn btn-primary btn-lg">إرسال</button>
+      </form>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
