@@ -18,6 +18,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import SEED_TOOLS from '../electron-app/data/tools.seed.json';
+import { PWAInstallButton } from './components/PWAInstallButton';
 
 type ViewName = 'home' | 'track' | 'create' | 'tools' | 'settings';
 type ToolStatus = 'found' | 'missing' | 'failed' | 'unknown';
@@ -594,7 +595,8 @@ export default function App() {
               <span className="text-xl font-extrabold">مسارات</span>
             </div>
 
-            <nav className="flex items-center gap-6 text-sm font-semibold text-[#64748b]">
+            <nav className="flex items-center gap-4 text-sm font-semibold text-[#64748b]">
+              <PWAInstallButton />
               <button
                 type="button"
                 onClick={() => {

@@ -28,7 +28,7 @@ jobs:
       - name: Generate 256x256 app icons
         run: npm run generate-icons
 
-      - name: Build Windows Portable EXE and Unpacked ZIP
+      - name: Build Windows Setup Installer, Portable EXE, and Unpacked ZIP
         run: npm run build:win
 
       - name: Upload Release Artifacts

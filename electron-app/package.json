@@ -30,12 +30,19 @@
     "files": [
       "src/**/*",
       "data/**/*",
+      "build/**/*",
       "package.json"
     ],
     "win": {
       "icon": "build/icon.ico",
       "artifactName": "The-Tool-${version}-Windows-Unpacked.${ext}",
       "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
         {
           "target": "portable",
           "arch": [
@@ -49,6 +56,19 @@
           ]
         }
       ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "الأداة",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "artifactName": "The-Tool-${version}-Setup.${ext}"
     },
     "portable": {
       "artifactName": "The-Tool-${version}-Portable.${ext}"
